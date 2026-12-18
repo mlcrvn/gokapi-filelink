@@ -326,6 +326,10 @@ browser.cloudFile.onFileUploadAbort.addListener((account, fileId) => {
 browser.cloudFile.onFileDeleted.addListener(deleteFile);
 browser.cloudFile.onFileRename.addListener(renameFile);
 
+// An onStartup listener makes Thunderbird wake this background script when it
+// starts, so the reassertion below runs even if no other event fires first.
+browser.runtime.onStartup.addListener(() => {});
+
 reassertConfiguredAccounts().catch((error) => {
   console.error("FileLink for Gokapi startup reassertion failed", error);
 });

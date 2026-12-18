@@ -63,7 +63,8 @@ global.browser = {
     }
   },
   runtime: {
-    onMessage: event("message")
+    onMessage: event("message"),
+    onStartup: event("startup")
   },
   cloudFile: {
     updateAccount: async (accountId, details) => {
@@ -143,6 +144,10 @@ test("startup reasserts configured:true for accounts already saved in storage", 
   assert.ok(call, "expected updateAccount to be called for account-a");
   assert.equal(call.details.configured, true);
   assert.equal(call.details.uploadSizeLimit, 1048576);
+});
+
+test("registers a runtime.onStartup listener so Thunderbird wakes the script at launch", () => {
+  assert.equal(typeof listeners.startup, "function");
 });
 
 test("startup reassertion for one account failing does not block the others", () => {
